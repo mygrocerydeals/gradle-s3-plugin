@@ -305,6 +305,18 @@ tasks.register('pruneDownload', Copy) {
 
 Downloads report percentage progress at the gradle INFO level. Run gradle with the `-i` option to see download progress.
 
+## Running the pull request checks locally
+
+The **Build and Test PR** workflow (`.github/workflows/pr_workflow.yml`) is the only pull request check. It runs when a pull request is opened, reopened or pushed to, the same way on a Draft as on a ready pull request, and has one job, which runs `./gradlew build` on Amazon Corretto 21. Run the same command locally:
+
+```bash
+./gradlew build
+```
+
+It needs JDK 21 and Docker, and AWS credentials for the real-AWS specs; without credentials, use the LocalStack-only command instead. See [CONTRIBUTING.md](CONTRIBUTING.md#building-and-testing) for both. CI checks nothing else: the Conventional Commits title and the pull request template are for the reviewer.
+
+When every check passes, follow [Marking your pull request ready](https://docs.mygrocerydeals.com/devops-guide/how-to-articles/pull-request-review-queue/#marking-your-pull-request-ready) in the Pull Request Review Queue guide.
+
 ## Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and open a pull request.
